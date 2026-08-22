@@ -4,74 +4,43 @@
     ViewBag.Title = "Productos";
 }
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f8f9fa;
+<div class="indu-page-header">
+    <h2>Catálogo de productos</h2>
+    <p>Equipos de cocina industrial listos para tu negocio.</p>
+    <a href="@Url.Action("Create")" class="btn btn-primary">+ Nuevo producto</a>
+</div>
+
+@if (Model.Any())
+{
+    <div class="row g-4">
+        @{ int i = 0; }
+        @foreach (var item in Model)
+        {
+            i++;
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="indu-product-card" style="animation-delay:@((i * 0.05).ToString(System.Globalization.CultureInfo.InvariantCulture))s">
+                    <div class="indu-product-thumb">🍳</div>
+                    <div class="indu-product-body">
+                        <h3>@item.Nombre</h3>
+                        <p class="text-muted small mb-2">@item.Descripcion</p>
+                        <div class="indu-product-price">$@item.Precio.ToString("N0")</div>
+                        <div class="indu-product-stock">Stock: @item.Stock</div>
+                        <div class="indu-product-actions">
+                            <a href="@Url.Action("Details", new { id = item.ProductoId })" class="btn btn-sm btn-outline-dark">Ver</a>
+                            <a href="@Url.Action("Edit", new { id = item.ProductoId })" class="btn btn-sm btn-outline-secondary">Editar</a>
+                            <a href="@Url.Action("Delete", new { id = item.ProductoId })" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         }
-
-        h2 {
-            color: #dc3545;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .btn-action {
-            background-color: #dc3545;
-            color: white;
-            padding: 5px 10px;
-            text-decoration: none;
-            border-radius: 5px;
-        }
-
-            .btn-action:hover {
-                background-color: #c82333;
-            }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h2>@ViewBag.Title</h2>
-
-        <p>
-            <a href="@Url.Action("Create")" class="btn btn-action">Crear nuevo Producto</a>
-        </p>
-
-        <table class="table">
-            <thead class="thead-dark">
-                <tr>
-                    <th>Nombre</th>
-                    <th>Descripción</th>
-                    <th>Precio</th>
-                    <th>Stock</th>
-                    <th>Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model)
-                {
-                    <tr>
-                        <td>@item.Nombre</td>
-                        <td>@item.Descripcion</td>
-                        <td>@item.Precio</td>
-                        <td>@item.Stock</td>
-                        <td>
-                            <a href="@Url.Action("Edit", new { id = item.ProductoId })" class="btn-action">Editar</a>
-                            <a href="@Url.Action("Details", new { id = item.ProductoId })" class="btn-action">Detalles</a>
-                            <a href="@Url.Action("Delete", new { id = item.ProductoId })" class="btn-action">Eliminar</a>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
     </div>
-</body>
-</html>
-
+}
+else
+{
+    <div class="indu-empty">
+        <span class="indu-empty-icon">🍳</span>
+        <p>Todavía no hay productos en el catálogo.</p>
+        <a href="@Url.Action("Create")" class="btn btn-primary">Agregar el primero</a>
+    </div>
+}

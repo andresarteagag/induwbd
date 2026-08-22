@@ -203,3 +203,191 @@ textarea {
 .indu-feature-card:nth-child(4) { animation-delay: 0.35s; }
 .indu-feature-card:nth-child(5) { animation-delay: 0.45s; }
 .indu-feature-card:nth-child(6) { animation-delay: 0.55s; }
+
+/* =========================================================
+   Sistema de diseño INDUKITCHEN - componentes reutilizables
+   ========================================================= */
+
+/* Botones y foco de formularios en el color de marca, en todo el sitio */
+.btn-primary {
+    background-color: var(--indu-primary);
+    border-color: var(--indu-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--indu-primary-dark);
+    border-color: var(--indu-primary-dark);
+}
+
+.form-control:focus {
+    border-color: var(--indu-primary);
+    box-shadow: 0 0 0 0.2rem rgba(230, 126, 34, 0.25);
+}
+
+/* Encabezado consistente para cada sección */
+.indu-page-header {
+    text-align: center;
+    margin: 26px 0 34px 0;
+    animation: indu-fade-up 0.5s ease-out both;
+}
+
+.indu-page-header h2 {
+    font-weight: 800;
+    color: var(--indu-dark);
+}
+
+.indu-page-header p {
+    color: #6c757d;
+    margin-bottom: 16px;
+}
+
+/* Tarjeta genérica (formularios, detalles) */
+.indu-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 720px;
+    margin: 0 auto;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+    animation: indu-fade-up 0.5s ease-out both;
+}
+
+.indu-card h4 {
+    font-weight: 700;
+    color: var(--indu-dark);
+}
+
+/* Tarjetas de producto (catálogo) */
+.indu-product-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    height: 100%;
+    animation: indu-fade-up 0.55s ease-out both;
+}
+
+.indu-product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.14);
+}
+
+.indu-product-thumb {
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    background: linear-gradient(135deg, #fff3e6, #ffe3c2);
+}
+
+.indu-product-body {
+    padding: 16px;
+}
+
+.indu-product-body h3 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--indu-dark);
+}
+
+.indu-product-price {
+    color: var(--indu-primary);
+    font-weight: 800;
+    font-size: 1.15rem;
+}
+
+.indu-product-stock {
+    font-size: 0.78rem;
+    color: #6c757d;
+    margin-bottom: 10px;
+}
+
+.indu-product-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+/* Badges de estado (pedidos, tickets) */
+.indu-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.indu-badge-warning {
+    background: #fff3e0;
+    color: #c9670f;
+}
+
+.indu-badge-success {
+    background: #e6f7ee;
+    color: #1e824c;
+}
+
+/* Estado vacío (sin productos, sin pedidos, etc.) */
+.indu-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #6c757d;
+    animation: indu-fade-up 0.5s ease-out both;
+}
+
+.indu-empty .indu-empty-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 14px;
+}
+
+/* Páginas de autenticación (login / registro) */
+.indu-auth-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 30px 0 50px 0;
+}
+
+.indu-auth-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 38px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+    animation: indu-fade-up 0.55s ease-out both;
+}
+
+.indu-auth-card h2 {
+    text-align: center;
+    font-weight: 800;
+    color: var(--indu-dark);
+    margin-bottom: 4px;
+}
+
+.indu-auth-sub {
+    text-align: center;
+    color: #6c757d;
+    margin-bottom: 26px;
+    font-size: 0.92rem;
+}
+
+/* Tablas dentro de una tarjeta */
+.indu-table-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+    animation: indu-fade-up 0.5s ease-out both;
+}
+
+.indu-table-card table {
+    margin-bottom: 0;
+}

@@ -1,84 +1,28 @@
 ﻿@model induwbd.Models.SoporteTecnico
 
 @{
-    ViewBag.Title = "Crear Ticket de Soporte Técnico";
+    ViewBag.Title = "Nuevo ticket de soporte";
 }
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f8f9fa;
-        }
+<div class="indu-page-header">
+    <h2>@ViewBag.Title</h2>
+    <p>Cuéntanos qué problema estás teniendo.</p>
+</div>
 
-        h2 {
-            color: #dc3545;
-            text-align: center;
-            margin-bottom: 30px;
-        }
+<div class="indu-card">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
 
-        .form-container {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #fff;
-            border-radius: 5px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .form-group label {
-            font-weight: bold;
-        }
-
-        .form-control {
-            border-radius: 5px;
-        }
-
-        .btn-submit {
-            background-color: #dc3545;
-            color: #fff;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-
-        .btn-submit:hover {
-            background-color: #c82333;
-        }
-
-        .text-danger {
-            color: #dc3545;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h2>@ViewBag.Title</h2>
-
-        <div class="form-container">
-            @using (Html.BeginForm())
-            {
-                @Html.AntiForgeryToken()
-
-                <div class="form-group">
-                    @Html.LabelFor(model => model.IssueDescription)
-                    @Html.TextAreaFor(model => model.IssueDescription, new { @class = "form-control" })
-                    @Html.ValidationMessageFor(model => model.IssueDescription, "", new { @class = "text-danger" })
-                </div>
-
-                <div class="form-group text-center">
-                    <input type="submit" value="Crear" class="btn-submit" />
-                </div>
-            }
+        <div class="mb-4">
+            @Html.LabelFor(model => model.IssueDescription, "Descripción del problema", htmlAttributes: new { @class = "form-label" })
+            @Html.TextAreaFor(model => model.IssueDescription, new { @class = "form-control", rows = 5, placeholder = "Describe el problema con el mayor detalle posible..." })
+            @Html.ValidationMessageFor(model => model.IssueDescription, "", new { @class = "text-danger" })
         </div>
-    </div>
-</body>
-</html>
+
+        <div class="d-flex justify-content-between">
+            <a href="@Url.Action("Index")" class="btn btn-outline-secondary">Cancelar</a>
+            <input type="submit" value="Enviar ticket" class="btn btn-primary" />
+        </div>
+    }
+</div>

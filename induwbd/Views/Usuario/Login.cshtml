@@ -1,83 +1,33 @@
 ﻿@{
-    ViewBag.Title = "Iniciar sesion";
+    ViewBag.Title = "Iniciar sesión";
 }
 
-<style>
-    
+<div class="indu-auth-wrapper">
+    <div class="indu-auth-card">
+        <h2>Bienvenido de nuevo</h2>
+        <p class="indu-auth-sub">Inicia sesión para continuar en INDUKITCHEN</p>
 
-    /* Estilos para el formulario */
-    body {
-        font-family: Arial, sans-serif; /* Tipo de letra */
-        margin: 0;
-        padding: 0;
-        background-color: #f2f2f2; /* Color de fondo */
-    }
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 
-    form {
-        background-color: white;
-        padding: 20px;
-        border-radius: 10px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        width: 300px;
-        margin: 20px auto;
-    }
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
 
-    h2 {
-        color: #333; /* Color del título */
-        text-align: center;
-        margin-bottom: 20px;
-    }
+            <div class="mb-3">
+                <label for="email" class="form-label">Correo electrónico</label>
+                <input type="text" id="email" name="email" class="form-control" required />
+            </div>
 
-    label {
-        color: #666; /* Color de las etiquetas */
-    }
+            <div class="mb-4">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="password" id="password" name="password" class="form-control" required />
+            </div>
 
-    input[type="text"],
-    input[type="password"] {
-        width: calc(100% - 20px);
-        padding: 10px;
-        margin-bottom: 15px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-        font-size: 16px;
-    }
-
-    .btn-primary {
-        background-color: red; /* Color de fondo del botón */
-        color: white;
-        border: none;
-        padding: 10px 20px;
-        cursor: pointer;
-        border-radius: 5px;
-        font-size: 16px;
-        transition: background-color 0.3s ease;
-        width: 100%;
-    }
-
-        .btn-primary:hover {
-            background-color: black; /* Color de fondo del botón al pasar el cursor */
+            <button type="submit" class="btn btn-primary w-100">Iniciar sesión</button>
         }
-</style>
 
-<h2>Login</h2>
-
-@using (Html.BeginForm())
-{
-    @Html.AntiForgeryToken()
-
-    <form>
-        <div>
-            <label for="email">Email:</label>
-            <input type="text" id="email" name="email" required />
-        </div>
-
-        <div>
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" required />
-        </div>
-
-        <div>
-            <button type="submit" class="btn-primary">Login</button>
-        </div>
-    </form>
-}
+        <p class="text-center mt-3 mb-0">
+            <small>¿No tienes cuenta? @Html.ActionLink("Regístrate aquí", "Registro")</small>
+        </p>
+    </div>
+</div>
