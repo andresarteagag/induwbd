@@ -1,45 +1,16 @@
 ﻿using induwbd.Models;
 using System;
-using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Net;
 using System.Net.Mail;
-using System.Web;
 using System.Web.Mvc;
 
 namespace induwbd.Controllers
 {
     public class UsuarioController : Controller
     {
-        private static List<Usuario> Usuarios = new List<Usuario>();
-        private static List<Role> Roles = new List<Role>
-        {
-            new Role { RoleId = 1, Nombre = "Cliente" },
-            new Role { RoleId = 2, Nombre = "Admin" },
-            new Role { RoleId = 3, Nombre = "SoporteTecnico" }
-        };
-
-        static UsuarioController()
-        {
-            Usuarios.Add(new Usuario
-            {
-                UserId = 1,
-                Email = "admin@example.com",
-                Password = "admin123",
-                RoleId = 2,
-                Role = Roles.First(r => r.RoleId == 2)
-            });
-
-            Usuarios.Add(new Usuario
-            {
-                UserId = 2,
-                Email = "soporte@example.com",
-                Password = "soporte123",
-                RoleId = 3,
-                Role = Roles.First(r => r.RoleId == 3)
-            });
-        }
+        private readonly IndukitchenContext db = new IndukitchenContext();
 
         // GET: Usuario/Registro
         public ActionResult Registro()
@@ -54,10 +25,15 @@ namespace induwbd.Controllers
         {
             if (ModelState.IsValid)
             {
-                usuario.UserId = Usuarios.Count > 0 ? Usuarios.Max(u => u.UserId) + 1 : 1;
-                usuario.RoleId = 1; // Default role (Cliente)
-                usuario.Role = Roles.FirstOrDefault(r => r.RoleId == 1);
-                Usuarios.Add(usuario);
+                if (db.Usuarios.Any(u => u.Email == usuario.Email))
+                {
+                    ModelState.AddModelError("", "Ya existe una cuenta registrada con ese correo.");
+                    return View(usuario);
+                }
+
+                usuario.RoleId = 1; // Rol por defecto: Cliente
+                db.Usuarios.Add(usuario);
+                db.SaveChanges();
 
                 EnviarCorreoDeBienvenida(usuario.Email);
 
@@ -78,22 +54,20 @@ namespace induwbd.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Login(string email, string password)
         {
-            var usuario = Usuarios.FirstOrDefault(u => u.Email == email && u.Password == password);
+            var usuario = db.Usuarios.FirstOrDefault(u => u.Email == email && u.Password == password);
             if (usuario != null)
             {
-                // Set authentication cookie or session
                 Session["UserId"] = usuario.UserId;
                 return RedirectToAction("Index", "Home");
             }
 
-            ModelState.AddModelError("", "Invalid login attempt.");
+            ModelState.AddModelError("", "Correo o contraseña incorrectos.");
             return View();
         }
 
         // GET: Usuario/Logout
         public ActionResult Logout()
         {
-            // Clear session
             Session["UserId"] = null;
             return RedirectToAction("Login");
         }
@@ -102,7 +76,7 @@ namespace induwbd.Controllers
         public ActionResult Perfil()
         {
             int userId = (int)Session["UserId"];
-            var usuario = Usuarios.FirstOrDefault(u => u.UserId == userId);
+            var usuario = db.Usuarios.Find(userId);
             if (usuario == null)
             {
                 return new HttpStatusCodeResult(HttpStatusCode.NotFound);
@@ -117,11 +91,12 @@ namespace induwbd.Controllers
         {
             if (ModelState.IsValid)
             {
-                var existingUser = Usuarios.FirstOrDefault(u => u.UserId == usuario.UserId);
+                var existingUser = db.Usuarios.Find(usuario.UserId);
                 if (existingUser != null)
                 {
                     existingUser.Email = usuario.Email;
                     existingUser.Password = usuario.Password;
+                    db.SaveChanges();
                 }
                 return RedirectToAction("Perfil");
             }
@@ -169,6 +144,15 @@ namespace induwbd.Controllers
                 // Liberar recursos
                 mensaje.Dispose();
             }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                db.Dispose();
+            }
+            base.Dispose(disposing);
         }
     }
 }

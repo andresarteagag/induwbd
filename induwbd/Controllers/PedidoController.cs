@@ -1,30 +1,27 @@
 ﻿using induwbd.Models;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Net;
-using System.Web;
 using System.Web.Mvc;
 
 namespace induwbd.Controllers
 {
     public class PedidoController : Controller
     {
-        private static List<Pedido> Pedidos = new List<Pedido>();
-        private static List<PedidoDetalle> PedidoDetalles = new List<PedidoDetalle>();
+        private readonly IndukitchenContext db = new IndukitchenContext();
 
         // GET: Pedido
         public ActionResult Index()
         {
             int userId = (int)Session["UserId"];
-            var pedidos = Pedidos.Where(p => p.UserId == userId).ToList();
+            var pedidos = db.Pedidos.Where(p => p.UserId == userId).ToList();
             return View(pedidos);
         }
 
         // GET: Pedido/Create
         public ActionResult Create()
         {
-            var productos = ProductoController.productos;
+            var productos = db.Productos.ToList();
             var items = productos.Select(p => new SelectListItem { Value = p.ProductoId.ToString(), Text = p.Nombre }).ToList();
 
             // Insertar un elemento por defecto al inicio de la lista
@@ -45,24 +42,19 @@ namespace induwbd.Controllers
             {
                 var pedido = new Pedido
                 {
-                    PedidoId = Pedidos.Count > 0 ? Pedidos.Max(p => p.PedidoId) + 1 : 1,
                     UserId = (int)Session["UserId"],
                     FechaPedido = DateTime.Now,
                     Estado = "Pending"
                 };
-                pedidoDetalle.PedidoDetalleId = PedidoDetalles.Count > 0 ? PedidoDetalles.Max(pd => pd.PedidoDetalleId) + 1 : 1;
-                pedidoDetalle.PedidoId = pedido.PedidoId;
+                pedido.PedidoDetalles.Add(pedidoDetalle);
 
-                Pedidos.Add(pedido);
-                PedidoDetalles.Add(pedidoDetalle);
-
-                // Simulate sending an order confirmation email
-                // SendOrderConfirmationEmail(pedido.UserId);
+                db.Pedidos.Add(pedido);
+                db.SaveChanges();
 
                 return RedirectToAction("Index");
             }
 
-            var productos = ProductoController.productos;
+            var productos = db.Productos.ToList();
             ViewBag.Productos = new SelectList(productos, "ProductoId", "Nombre", pedidoDetalle.ProductoId);
             return View(pedidoDetalle);
         }
@@ -74,15 +66,23 @@ namespace induwbd.Controllers
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
-            Pedido pedido = Pedidos.FirstOrDefault(p => p.PedidoId == id);
+            var pedido = db.Pedidos.Find(id);
             if (pedido == null)
             {
                 return HttpNotFound();
             }
-            var detalles = PedidoDetalles.Where(pd => pd.PedidoId == id).ToList();
+            var detalles = db.PedidoDetalles.Where(pd => pd.PedidoId == id).ToList();
             ViewBag.Detalles = detalles;
             return View(pedido);
         }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                db.Dispose();
+            }
+            base.Dispose(disposing);
+        }
     }
 }
-

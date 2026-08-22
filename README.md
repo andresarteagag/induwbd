@@ -39,15 +39,17 @@ gestión de pedidos y un módulo de soporte técnico basado en tickets.
 | Categoría           | Tecnología                                  |
 |----------------------|----------------------------------------------|
 | Backend              | ASP.NET MVC 5, C#, .NET Framework 4.7.2      |
+| Base de datos        | SQL Server LocalDB + Entity Framework 6 (Code First) |
 | Frontend             | Razor (`.cshtml`), Bootstrap 5, jQuery       |
 | Validación           | jQuery Validation / Unobtrusive Validation   |
 | Envío de correo      | `System.Net.Mail` (SMTP de Gmail)            |
 | Gestión de paquetes  | NuGet                                        |
 | IDE recomendado      | Visual Studio 2019/2022                      |
 
-> El proyecto usa almacenamiento en memoria (`List<T>` estáticas en los
-> controladores) en lugar de una base de datos real; los datos se reinician
-> cada vez que la aplicación se recicla o reinicia.
+> El proyecto usa **Entity Framework 6 (Code First)** con **SQL Server
+> LocalDB** como base de datos, en vez de listas en memoria. Ver
+> [`MIGRACION_BASE_DATOS.md`](./MIGRACION_BASE_DATOS.md) para los pasos de
+> configuración (solo se hacen una vez, la primera vez que abras el proyecto).
 
 ## 📂 Estructura del proyecto
 
@@ -88,7 +90,10 @@ induwbd/
    abrir la solución (clic derecho en la solución → *Restaurar paquetes NuGet*
    si no ocurre solo).
 4. **Configurar el correo de bienvenida** (opcional, ver sección siguiente).
-5. **Ejecutar**: presiona `F5` o el botón ▶ (IIS Express) en Visual Studio.
+5. **Configurar la base de datos**: sigue los pasos de
+   [`MIGRACION_BASE_DATOS.md`](./MIGRACION_BASE_DATOS.md) (solo la primera
+   vez que abras el proyecto).
+6. **Ejecutar**: presiona `F5` o el botón ▶ (IIS Express) en Visual Studio.
    El navegador abrirá automáticamente en `https://localhost:xxxx/`.
 
 ## 🔐 Configuración de credenciales (correo)
@@ -108,8 +113,6 @@ en el código:
 
 ## 🗺️ Posibles mejoras futuras
 
-- Persistencia real con base de datos (SQL Server + Entity Framework) en
-  lugar de listas en memoria.
 - Hashing de contraseñas (actualmente se guardan en texto plano).
 - Panel de administración separado para el rol `Admin`.
 - Tests unitarios para los controladores.

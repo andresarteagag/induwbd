@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
 
@@ -7,9 +8,10 @@ namespace induwbd.Models
 {
     public class SoporteTecnico
     {
+        [Key]
         public int TicketId { get; set; }
         public int UserId { get; set; }
-        public int PedidoId { get; set; }
+        public int? PedidoId { get; set; }
         public string IssueDescription { get; set; }
         public string Status { get; set; }
         public DateTime CreatedAt { get; set; }
