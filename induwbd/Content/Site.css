@@ -1,4 +1,4 @@
-﻿/* Set padding to keep content from hitting the edges */
+/* Set padding to keep content from hitting the edges */
 .body-content {
     margin-top: 15px;
     padding-left: 15px;
@@ -18,3 +18,188 @@ select,
 textarea {
     max-width: 280px;
 }
+
+/* =========================================================
+   INDUKITCHEN - Identidad y animaciones del menú
+   ========================================================= */
+
+:root {
+    --indu-primary: #e67e22;
+    --indu-primary-dark: #c9670f;
+    --indu-dark: #1f2530;
+}
+
+/* --- Navbar --- */
+.indu-navbar {
+    background: linear-gradient(90deg, #14181f 0%, #1f2530 100%) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    animation: indu-navbar-drop 0.5s ease-out;
+}
+
+@keyframes indu-navbar-drop {
+    from { transform: translateY(-100%); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+.indu-brand {
+    font-weight: 700;
+    letter-spacing: 1px;
+    position: relative;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.indu-brand:hover {
+    color: var(--indu-primary) !important;
+    text-shadow: 0 0 12px rgba(230, 126, 34, 0.55);
+}
+
+/* Enlaces del menú con subrayado animado que crece desde el centro */
+.indu-nav-link {
+    position: relative;
+    margin: 0 4px;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.indu-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 0%;
+    height: 2px;
+    background: var(--indu-primary);
+    transition: width 0.28s ease, left 0.28s ease;
+}
+
+.indu-nav-link:hover {
+    color: var(--indu-primary) !important;
+    transform: translateY(-2px);
+}
+
+.indu-nav-link:hover::after {
+    width: 80%;
+    left: 10%;
+}
+
+/* =========================================================
+   Landing page (Home/Index)
+   ========================================================= */
+
+.indu-hero {
+    background: radial-gradient(circle at top left, #2c3542, #14181f 70%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 64px 32px;
+    margin-top: 20px;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+    animation: indu-fade-up 0.7s ease-out both;
+}
+
+.indu-hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--indu-primary);
+    animation: indu-fade-up 0.7s ease-out 0.1s both;
+}
+
+.indu-hero p.lead {
+    font-size: 1.25rem;
+    color: #dfe3ea;
+    max-width: 640px;
+    margin: 12px auto 28px auto;
+    animation: indu-fade-up 0.7s ease-out 0.2s both;
+}
+
+.indu-hero .indu-cta {
+    animation: indu-fade-up 0.7s ease-out 0.3s both;
+}
+
+.indu-cta .btn {
+    margin: 0 8px;
+    padding: 10px 26px;
+    font-weight: 600;
+    border-radius: 30px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.indu-cta .btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.indu-cta .btn-primary {
+    background-color: var(--indu-primary);
+    border-color: var(--indu-primary);
+}
+
+.indu-cta .btn-primary:hover {
+    background-color: var(--indu-primary-dark);
+    border-color: var(--indu-primary-dark);
+}
+
+@keyframes indu-fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Tarjetas de funcionalidades --- */
+.indu-features {
+    margin-top: 46px;
+}
+
+.indu-features h2 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.indu-feature-card {
+    background: #fff;
+    border: 1px solid #eceff3;
+    border-radius: 12px;
+    padding: 26px 20px;
+    text-align: center;
+    height: 100%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    animation: indu-fade-up 0.6s ease-out both;
+}
+
+.indu-feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
+    border-color: var(--indu-primary);
+}
+
+.indu-feature-icon {
+    font-size: 2.2rem;
+    display: inline-block;
+    margin-bottom: 12px;
+    transition: transform 0.25s ease;
+}
+
+.indu-feature-card:hover .indu-feature-icon {
+    transform: scale(1.15) rotate(-4deg);
+}
+
+.indu-feature-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.indu-feature-card p {
+    color: #6c757d;
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+}
+
+/* Retraso escalonado para que las tarjetas aparezcan una tras otra */
+.indu-feature-card:nth-child(1) { animation-delay: 0.05s; }
+.indu-feature-card:nth-child(2) { animation-delay: 0.15s; }
+.indu-feature-card:nth-child(3) { animation-delay: 0.25s; }
+.indu-feature-card:nth-child(4) { animation-delay: 0.35s; }
+.indu-feature-card:nth-child(5) { animation-delay: 0.45s; }
+.indu-feature-card:nth-child(6) { animation-delay: 0.55s; }

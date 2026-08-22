@@ -34,11 +34,11 @@ namespace induwbd
                 defaults: new { controller = "SoporteTecnico", action = "Index", id = UrlParameter.Optional }
             );
 
-            // Ruta de la página de inicio
+            // Ruta de la página de inicio (landing page de INDUKITCHEN)
             routes.MapRoute(
                 name: "Default",
                 url: "{controller}/{action}/{id}",
-                defaults: new { controller = "Producto", action = "Index", id = UrlParameter.Optional }
+                defaults: new { controller = "Home", action = "Index", id = UrlParameter.Optional }
             );
         }
     }

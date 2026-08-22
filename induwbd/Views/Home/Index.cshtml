@@ -1,100 +1,70 @@
-﻿<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home Page</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <style>
-        body {
-            background-color: #f8f9fa;
-            font-family: Arial, sans-serif;
-        }
+﻿@{
+    ViewBag.Title = "Bienvenido a INDUKITCHEN";
+}
 
-        main {
-            padding-top: 50px;
-        }
+<section class="indu-hero">
+    <h1>INDUKITCHEN</h1>
+    <p class="lead">
+        Equipos de cocina industrial para restaurantes, hoteles y negocios de
+        alimentos. Explora nuestro catálogo, gestiona tus pedidos y recibe
+        soporte técnico especializado, todo desde un solo lugar.
+    </p>
+    <div class="indu-cta">
+        <a href="@Url.Action("Index", "Producto")" class="btn btn-primary btn-lg">Ver productos</a>
+        <a href="@Url.Action("Registro", "Usuario")" class="btn btn-outline-light btn-lg">Crear cuenta</a>
+    </div>
+</section>
 
-        .title {
-            font-size: 2.5rem;
-            color: #343a40;
-            text-align: center;
-        }
-
-        .lead {
-            font-size: 1.25rem;
-            color: #6c757d;
-            text-align: center;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            color: #343a40;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .btn-primary {
-            background-color: #dc3545;
-            border-color: #dc3545;
-            font-size: 1.25rem;
-        }
-
-            .btn-primary:hover {
-                background-color: #343a40;
-                border-color: #343a40;
-            }
-
-        .btn-outline-dark {
-            color: #343a40;
-            border-color: #343a40;
-            font-size: 1.25rem;
-        }
-
-            .btn-outline-dark:hover {
-                color: #fff;
-                background-color: #343a40;
-                border-color: #343a40;
-            }
-
-        .section-content {
-            color: #343a40;
-            font-size: 1.25rem;
-            text-align: center;
-        }
-    </style>
-</head>
-<body>
-    <main class="container">
-        <section class="row">
-            <div class="col-md-12">
-                <h1 class="title">ASP.NET</h1>
-                <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS and JavaScript.</p>
-                <p class="text-center"><a href="https://asp.net" class="btn btn-primary btn-lg">Learn more &raquo;</a></p>
+<section class="indu-features">
+    <h2>¿Qué puedes hacer aquí?</h2>
+    <div class="row g-4">
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="indu-feature-card">
+                <span class="indu-feature-icon">🔑</span>
+                <h3>Iniciar sesión</h3>
+                <p>Accede a tu cuenta para gestionar tus compras.</p>
+                <a href="@Url.Action("Login", "Usuario")" class="btn btn-sm btn-outline-dark">Entrar</a>
             </div>
-        </section>
-
-        <div class="row">
-            <section class="col-md-4">
-                <h2 class="section-title">Getting started</h2>
-                <p class="section-content">
-                    ASP.NET MVC gives you a powerful, patterns-based way to build dynamic websites that
-                    enables a clean separation of concerns and gives you full control over markup
-                    for enjoyable, agile development.
-                </p>
-                <p class="text-center"><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301865">Learn more &raquo;</a></p>
-            </section>
-            <section class="col-md-4">
-                <h2 class="section-title">Get more libraries</h2>
-                <p class="section-content">NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.</p>
-                <p class="text-center"><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301866">Learn more &raquo;</a></p>
-            </section>
-            <section class="col-md-4">
-                <h2 class="section-title">Web Hosting</h2>
-                <p class="section-content">You can easily find a web hosting company that offers the right mix of features and price for your applications.</p>
-                <p class="text-center"><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301867">Learn more &raquo;</a></p>
-            </section>
         </div>
-    </main>
-</body>
-</html>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="indu-feature-card">
+                <span class="indu-feature-icon">📝</span>
+                <h3>Crear cuenta</h3>
+                <p>Regístrate en segundos y empieza a comprar.</p>
+                <a href="@Url.Action("Registro", "Usuario")" class="btn btn-sm btn-outline-dark">Registrarme</a>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="indu-feature-card">
+                <span class="indu-feature-icon">👤</span>
+                <h3>Mi perfil</h3>
+                <p>Consulta y actualiza tu información personal.</p>
+                <a href="@Url.Action("Perfil", "Usuario")" class="btn btn-sm btn-outline-dark">Ver perfil</a>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="indu-feature-card">
+                <span class="indu-feature-icon">🍳</span>
+                <h3>Productos</h3>
+                <p>Hornos, freidoras, licuadoras y mucho más.</p>
+                <a href="@Url.Action("Index", "Producto")" class="btn btn-sm btn-outline-dark">Explorar</a>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="indu-feature-card">
+                <span class="indu-feature-icon">🛠️</span>
+                <h3>Soporte técnico</h3>
+                <p>Abre y consulta tickets de soporte fácilmente.</p>
+                <a href="@Url.Action("Index", "SoporteTecnico")" class="btn btn-sm btn-outline-dark">Ver soporte</a>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="indu-feature-card">
+                <span class="indu-feature-icon">📦</span>
+                <h3>Pedidos</h3>
+                <p>Revisa el estado y el historial de tus pedidos.</p>
+                <a href="@Url.Action("Index", "Pedido")" class="btn btn-sm btn-outline-dark">Ver pedidos</a>
+            </div>
+        </div>
+    </div>
+</section>

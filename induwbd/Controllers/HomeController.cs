@@ -10,7 +10,8 @@ namespace induwbd.Controllers
     {
         public ActionResult Index()
         {
-            return RedirectToAction("Index", "Producto");
+            ViewBag.Title = "Bienvenido a INDUKITCHEN";
+            return View();
         }
 
         public ActionResult About()
