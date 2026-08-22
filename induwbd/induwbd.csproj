@@ -134,6 +134,7 @@
     <Compile Include="Models\Role.cs" />
     <Compile Include="Models\SoporteTecnico.cs" />
     <Compile Include="Models\Usuario.cs" />
+    <Compile Include="Models\IndukitchenContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
