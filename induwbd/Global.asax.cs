@@ -18,14 +18,9 @@ namespace induwbd
             BundleConfig.RegisterBundles(BundleTable.Bundles);
 
             // --- Base de datos (Entity Framework) ---
-            // Descomenta estas dos líneas DESPUÉS de ejecutar "Enable-Migrations"
-            // (ver MIGRACION_BASE_DATOS.md). Hace que la base de datos se cree
-            // y se actualice automáticamente a la última migración al arrancar.
-            //
-            // System.Data.Entity.Database.SetInitializer(
-            //     new System.Data.Entity.MigrateDatabaseToLatestVersion<
-            //         induwbd.Models.IndukitchenContext,
-            //         induwbd.Migrations.Configuration>());
+            // Hace que la base de datos se actualice automáticamente a la
+            // última migración cada vez que arranca la aplicación.
+            System.Data.Entity.Database.SetInitializer(new System.Data.Entity.MigrateDatabaseToLatestVersion<induwbd.Models.IndukitchenContext, induwbd.Migrations.Configuration>());
         }
     }
 }
