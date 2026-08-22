@@ -1,0 +1,34 @@
+# ==== Visual Studio ====
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ==== Build results ====
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ll]og/
+[Ll]ogs/
+
+# ==== NuGet ====
+packages/
+*.nupkg
+*.nuget.props
+*.nuget.targets
+
+# ==== ASP.NET ====
+*.pubxml
+*.publishproj
+*.azurePubxml
+
+# ==== Archivos temporales / SO ====
+*.tmp
+*.bak
+*.swp
+Thumbs.db
+.DS_Store
