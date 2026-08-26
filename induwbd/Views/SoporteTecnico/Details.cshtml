@@ -10,20 +10,15 @@
     <p><span class="indu-badge @badgeClass">@Model.Status</span></p>
 </div>
 
-<div class="indu-card">
-    <dl class="row">
-        <dt class="col-sm-4">Descripción</dt>
-        <dd class="col-sm-8">@Html.DisplayFor(model => model.IssueDescription)</dd>
-
-        <dt class="col-sm-4">Fecha de creación</dt>
-        <dd class="col-sm-8">@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</dd>
-
-        <dt class="col-sm-4">Fecha de resolución</dt>
-        <dd class="col-sm-8">@(Model.ResolvedAt.HasValue ? Model.ResolvedAt.Value.ToString("dd/MM/yyyy HH:mm") : "—")</dd>
-    </dl>
+<div class="indu-card" style="max-width:100%;">
+    <ul class="indu-spec-list">
+        <li><span>Descripción</span><span>@Html.DisplayFor(model => model.IssueDescription)</span></li>
+        <li><span>Fecha de creación</span><span>@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</span></li>
+        <li><span>Fecha de resolución</span><span>@(Model.ResolvedAt.HasValue ? Model.ResolvedAt.Value.ToString("dd/MM/yyyy HH:mm") : "—")</span></li>
+    </ul>
 
     <div class="d-flex justify-content-between align-items-center mt-4">
-        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">Volver a la lista</a>
+        <a href="@Url.Action("Index")" class="btn btn-outline-dark">Volver a la lista</a>
 
         @if (Model.Status != "Closed")
         {

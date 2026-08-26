@@ -2,36 +2,63 @@
 
 @{
     ViewBag.Title = "Mi perfil";
+    var initial = Model.Email != null && Model.Email.Length > 0 ? Model.Email.Substring(0, 1).ToUpper() : "?";
 }
 
-<div class="indu-auth-wrapper">
-    <div class="indu-auth-card">
-        <h2>Mi perfil</h2>
-        <p class="indu-auth-sub">Consulta y actualiza tu información</p>
+<div class="indu-profile-wrap">
+    <div class="indu-profile-header">
+        <div class="indu-avatar">@initial</div>
+        <div>
+            <h2>Mi perfil</h2>
+            <p>@Model.Email</p>
+        </div>
+    </div>
 
+    <div class="indu-card" style="max-width:100%;">
         @using (Html.BeginForm())
         {
             @Html.AntiForgeryToken()
             @Html.ValidationSummary(true, "", new { @class = "text-danger" })
             @Html.HiddenFor(model => model.UserId)
 
-            <div class="mb-3">
-                @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "form-label" })
-                @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+            <div class="row g-3">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "form-label" })
+                    @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.Password, htmlAttributes: new { @class = "form-label" })
+                    @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "form-control", type = "password" } })
+                    @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                </div>
             </div>
 
-            <div class="mb-4">
-                @Html.LabelFor(model => model.Password, htmlAttributes: new { @class = "form-label" })
-                @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "form-control", type = "password" } })
-                @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <a href="@Url.Action("Logout")" class="btn btn-outline-secondary">Cerrar sesión</a>
+                <button type="submit" class="btn btn-primary">Guardar cambios</button>
             </div>
-
-            <button type="submit" class="btn btn-primary w-100">Guardar cambios</button>
         }
+    </div>
 
-        <p class="text-center mt-3 mb-0">
-            <small>@Html.ActionLink("Cerrar sesión", "Logout")</small>
-        </p>
+    <div class="row g-3 mt-1">
+        <div class="col-md-6">
+            <a href="@Url.Action("Index", "Pedido")" class="indu-list-item text-decoration-none">
+                <div class="indu-list-main">
+                    <div class="indu-list-title">Mis pedidos</div>
+                    <div class="indu-list-sub">Ver historial y estado</div>
+                </div>
+                <span>→</span>
+            </a>
+        </div>
+        <div class="col-md-6">
+            <a href="@Url.Action("Index", "SoporteTecnico")" class="indu-list-item text-decoration-none">
+                <div class="indu-list-main">
+                    <div class="indu-list-title">Soporte técnico</div>
+                    <div class="indu-list-sub">Ver mis tickets</div>
+                </div>
+                <span>→</span>
+            </a>
+        </div>
     </div>
 </div>

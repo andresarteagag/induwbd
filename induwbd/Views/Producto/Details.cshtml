@@ -1,36 +1,26 @@
 ﻿@model induwbd.Models.Producto
 
 @{
-    ViewBag.Title = "Detalles del producto";
+    ViewBag.Title = Model.Nombre;
 }
 
-<div class="indu-page-header">
-    <h2>@Model.Nombre</h2>
-    <p>Detalles del producto</p>
-</div>
+<div class="indu-detail-wrap">
+    <div class="indu-detail-visual">🍳</div>
+    <div class="indu-detail-info">
+        <span class="indu-detail-eyebrow">Equipo industrial</span>
+        <h1>@Model.Nombre</h1>
+        <div class="indu-detail-price">$@Model.Precio.ToString("N0")</div>
+        <p class="indu-detail-desc">@Model.Descripcion</p>
 
-<div class="indu-card">
-    <table class="table">
-        <tr>
-            <th style="width:180px;">@Html.DisplayNameFor(model => model.Nombre)</th>
-            <td>@Html.DisplayFor(model => model.Nombre)</td>
-        </tr>
-        <tr>
-            <th>@Html.DisplayNameFor(model => model.Descripcion)</th>
-            <td>@Html.DisplayFor(model => model.Descripcion)</td>
-        </tr>
-        <tr>
-            <th>@Html.DisplayNameFor(model => model.Precio)</th>
-            <td>$@Model.Precio.ToString("N0")</td>
-        </tr>
-        <tr>
-            <th>@Html.DisplayNameFor(model => model.Stock)</th>
-            <td>@Html.DisplayFor(model => model.Stock)</td>
-        </tr>
-    </table>
+        <ul class="indu-spec-list">
+            <li><span>Disponibilidad</span><span>@(Model.Stock > 0 ? Model.Stock + " unidades" : "Agotado")</span></li>
+            <li><span>Categoría</span><span>Equipo de cocina industrial</span></li>
+            <li><span>Garantía</span><span>12 meses</span></li>
+        </ul>
 
-    <div class="d-flex justify-content-between">
-        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">Volver a la lista</a>
-        <a href="@Url.Action("Edit", new { id = Model.ProductoId })" class="btn btn-primary">Editar</a>
+        <div class="indu-detail-actions">
+            <a href="@Url.Action("Edit", new { id = Model.ProductoId })" class="btn btn-primary btn-lg">Editar producto</a>
+            <a href="@Url.Action("Index")" class="btn btn-outline-dark btn-lg">Volver al catálogo</a>
+        </div>
     </div>
 </div>

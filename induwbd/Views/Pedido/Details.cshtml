@@ -10,37 +10,27 @@
     <p><span class="indu-badge @badgeClass">@Model.Estado</span></p>
 </div>
 
-<div class="indu-card">
-    <dl class="row">
-        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.FechaPedido)</dt>
-        <dd class="col-sm-8">@Model.FechaPedido.ToString("dd/MM/yyyy HH:mm")</dd>
-
-        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Estado)</dt>
-        <dd class="col-sm-8">@Model.Estado</dd>
-    </dl>
+<div class="indu-card" style="max-width:100%;">
+    <ul class="indu-spec-list">
+        <li><span>Fecha del pedido</span><span>@Model.FechaPedido.ToString("dd/MM/yyyy HH:mm")</span></li>
+        <li><span>Estado</span><span>@Model.Estado</span></li>
+    </ul>
 
     @if (ViewBag.Detalles != null)
     {
-        <h4 class="mt-4">Productos</h4>
-        <hr />
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>Producto</th>
-                    <th>Cantidad</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in ViewBag.Detalles)
-                {
-                    <tr>
-                        <td>@item.ProductoId</td>
-                        <td>@item.Cantidad</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+        <h4 class="mt-4 mb-3">Productos</h4>
+        <div class="indu-list">
+            @foreach (var det in ViewBag.Detalles)
+            {
+                <div class="indu-list-item">
+                    <div class="indu-list-main">
+                        <div class="indu-list-title">Producto #@det.ProductoId</div>
+                        <div class="indu-list-sub">Cantidad: @det.Cantidad</div>
+                    </div>
+                </div>
+            }
+        </div>
     }
 
-    <a href="@Url.Action("Index")" class="btn btn-outline-secondary">Volver a mis pedidos</a>
+    <a href="@Url.Action("Index")" class="btn btn-outline-dark mt-4">Volver a mis pedidos</a>
 </div>

@@ -7,40 +7,26 @@
 <div class="indu-page-header">
     <h2>Soporte técnico</h2>
     <p>Consulta tus tickets o abre uno nuevo.</p>
+</div>
+
+<div class="d-flex justify-content-end mb-3">
     <a href="@Url.Action("Create")" class="btn btn-primary">+ Nuevo ticket</a>
 </div>
 
 @if (Model.Any())
 {
-    <div class="indu-table-card">
-        <table class="table indu-table">
-            <thead>
-                <tr>
-                    <th>Descripción</th>
-                    <th>Estado</th>
-                    <th>Fecha de creación</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model)
-                {
-                    <tr>
-                        <td>@item.IssueDescription</td>
-                        <td>
-                            @{
-                                var badgeClass = item.Status == "Closed" ? "indu-badge-success" : "indu-badge-warning";
-                            }
-                            <span class="indu-badge @badgeClass">@item.Status</span>
-                        </td>
-                        <td>@item.CreatedAt.ToString("dd/MM/yyyy")</td>
-                        <td class="text-end">
-                            <a href="@Url.Action("Details", new { id = item.TicketId })" class="btn btn-sm btn-outline-dark">Ver</a>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+    <div class="indu-list">
+        @foreach (var item in Model)
+        {
+            var badgeClass = item.Status == "Closed" ? "indu-badge-success" : "indu-badge-warning";
+            <a href="@Url.Action("Details", new { id = item.TicketId })" class="indu-list-item text-decoration-none">
+                <div class="indu-list-main">
+                    <div class="indu-list-title">@item.IssueDescription</div>
+                    <div class="indu-list-sub">Abierto el @item.CreatedAt.ToString("dd/MM/yyyy")</div>
+                </div>
+                <span class="indu-badge @badgeClass">@item.Status</span>
+            </a>
+        }
     </div>
 }
 else

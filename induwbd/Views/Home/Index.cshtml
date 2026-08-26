@@ -1,70 +1,202 @@
-﻿@{
-    ViewBag.Title = "Bienvenido a INDUKITCHEN";
+﻿@model IEnumerable<induwbd.Models.Producto>
+
+@{
+    ViewBag.Title = "INDUWBD — Equipos de cocina industrial";
 }
 
+<!-- HERO -->
 <section class="indu-hero">
-    <h1>INDUKITCHEN</h1>
-    <p class="lead">
-        Equipos de cocina industrial para restaurantes, hoteles y negocios de
-        alimentos. Explora nuestro catálogo, gestiona tus pedidos y recibe
-        soporte técnico especializado, todo desde un solo lugar.
-    </p>
-    <div class="indu-cta">
-        <a href="@Url.Action("Index", "Producto")" class="btn btn-primary btn-lg">Ver productos</a>
-        <a href="@Url.Action("Registro", "Usuario")" class="btn btn-outline-light btn-lg">Crear cuenta</a>
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="indu-hero-eyebrow">Equipos para cocinas industriales</span>
+                <h1>Equipamiento profesional para tu cocina, listo para producir.</h1>
+                <p class="indu-hero-lead">
+                    Hornos, refrigeración, freidoras y línea de preparación para
+                    restaurantes, hoteles y negocios de alimentos. Calidad
+                    comercial, soporte técnico real y despacho ágil.
+                </p>
+                <div class="indu-hero-actions">
+                    <a href="@Url.Action("Index", "Producto")" class="btn btn-primary btn-lg">Ver catálogo</a>
+                    <a href="@Url.Action("Registro", "Usuario")" class="btn btn-outline-dark btn-lg">Crear cuenta</a>
+                </div>
+                <div class="indu-hero-stats">
+                    <div>
+                        <span class="num">+500</span>
+                        <span class="lbl">Equipos entregados</span>
+                    </div>
+                    <div>
+                        <span class="num">24/7</span>
+                        <span class="lbl">Soporte técnico</span>
+                    </div>
+                    <div>
+                        <span class="num">98%</span>
+                        <span class="lbl">Clientes satisfechos</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="indu-hero-visual">
+                    <svg viewBox="0 0 420 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="40" y="60" width="340" height="260" rx="18" fill="#eceae4"/>
+                        <rect x="70" y="90" width="130" height="90" rx="10" fill="#5c6b4f"/>
+                        <rect x="220" y="90" width="130" height="90" rx="10" fill="#c17c5c"/>
+                        <rect x="70" y="200" width="280" height="90" rx="10" fill="#1b1d1c"/>
+                        <circle cx="110" cy="245" r="16" fill="#f5f5f3"/>
+                        <circle cx="160" cy="245" r="16" fill="#f5f5f3"/>
+                        <circle cx="210" cy="245" r="16" fill="#f5f5f3"/>
+                        <rect x="255" y="230" width="70" height="30" rx="6" fill="#f5f5f3"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
-<section class="indu-features">
-    <h2>¿Qué puedes hacer aquí?</h2>
-    <div class="row g-4">
-        <div class="col-6 col-md-4 col-lg-2">
-            <div class="indu-feature-card">
-                <span class="indu-feature-icon">🔑</span>
-                <h3>Iniciar sesión</h3>
-                <p>Accede a tu cuenta para gestionar tus compras.</p>
-                <a href="@Url.Action("Login", "Usuario")" class="btn btn-sm btn-outline-dark">Entrar</a>
+<!-- CATEGORÍAS -->
+<section class="indu-categories">
+    <div class="container">
+        <div class="indu-section-head">
+            <div>
+                <h2>Explora por categoría</h2>
+                <p>Encuentra el equipo adecuado para cada área de tu cocina.</p>
             </div>
         </div>
-        <div class="col-6 col-md-4 col-lg-2">
-            <div class="indu-feature-card">
-                <span class="indu-feature-icon">📝</span>
-                <h3>Crear cuenta</h3>
-                <p>Regístrate en segundos y empieza a comprar.</p>
-                <a href="@Url.Action("Registro", "Usuario")" class="btn btn-sm btn-outline-dark">Registrarme</a>
+        <div class="row g-3">
+            <div class="col-6 col-md-3">
+                <a href="@Url.Action("Index", "Producto", new { q = "Horno" })" class="text-decoration-none">
+                    <div class="indu-cat-card" style="animation-delay:.03s">
+                        <div class="indu-cat-icon">🔥</div>
+                        <h3>Cocción</h3>
+                        <p>Hornos y freidoras</p>
+                    </div>
+                </a>
             </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2">
-            <div class="indu-feature-card">
-                <span class="indu-feature-icon">👤</span>
-                <h3>Mi perfil</h3>
-                <p>Consulta y actualiza tu información personal.</p>
-                <a href="@Url.Action("Perfil", "Usuario")" class="btn btn-sm btn-outline-dark">Ver perfil</a>
+            <div class="col-6 col-md-3">
+                <a href="@Url.Action("Index", "Producto", new { q = "Refrigerador" })" class="text-decoration-none">
+                    <div class="indu-cat-card" style="animation-delay:.08s">
+                        <div class="indu-cat-icon">❄️</div>
+                        <h3>Refrigeración</h3>
+                        <p>Frío industrial</p>
+                    </div>
+                </a>
             </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2">
-            <div class="indu-feature-card">
-                <span class="indu-feature-icon">🍳</span>
-                <h3>Productos</h3>
-                <p>Hornos, freidoras, licuadoras y mucho más.</p>
-                <a href="@Url.Action("Index", "Producto")" class="btn btn-sm btn-outline-dark">Explorar</a>
+            <div class="col-6 col-md-3">
+                <a href="@Url.Action("Index", "Producto", new { q = "Licuadora" })" class="text-decoration-none">
+                    <div class="indu-cat-card" style="animation-delay:.13s">
+                        <div class="indu-cat-icon">🥣</div>
+                        <h3>Preparación</h3>
+                        <p>Batidoras y procesadores</p>
+                    </div>
+                </a>
             </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2">
-            <div class="indu-feature-card">
-                <span class="indu-feature-icon">🛠️</span>
-                <h3>Soporte técnico</h3>
-                <p>Abre y consulta tickets de soporte fácilmente.</p>
-                <a href="@Url.Action("Index", "SoporteTecnico")" class="btn btn-sm btn-outline-dark">Ver soporte</a>
-            </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2">
-            <div class="indu-feature-card">
-                <span class="indu-feature-icon">📦</span>
-                <h3>Pedidos</h3>
-                <p>Revisa el estado y el historial de tus pedidos.</p>
-                <a href="@Url.Action("Index", "Pedido")" class="btn btn-sm btn-outline-dark">Ver pedidos</a>
+            <div class="col-6 col-md-3">
+                <a href="@Url.Action("Index", "Producto", new { q = "Lavavajillas" })" class="text-decoration-none">
+                    <div class="indu-cat-card" style="animation-delay:.18s">
+                        <div class="indu-cat-icon">💧</div>
+                        <h3>Lavado</h3>
+                        <p>Limpieza industrial</p>
+                    </div>
+                </a>
             </div>
         </div>
     </div>
 </section>
+
+<!-- PRODUCTOS DESTACADOS -->
+@if (Model != null && Model.Any())
+{
+    <section class="indu-categories">
+        <div class="container">
+            <div class="indu-section-head">
+                <div>
+                    <h2>Productos destacados</h2>
+                    <p>Lo más reciente de nuestro catálogo.</p>
+                </div>
+                <a href="@Url.Action("Index", "Producto")" class="btn btn-outline-dark">Ver todo el catálogo</a>
+            </div>
+            <div class="row g-4">
+                @{ int fi = 0; }
+                @foreach (var item in Model)
+                {
+                    fi++;
+                    <div class="col-6 col-md-3">
+                        <div class="indu-product-card" style="animation-delay:@((fi * 0.05).ToString(System.Globalization.CultureInfo.InvariantCulture))s">
+                            <div class="indu-product-thumb">🍳</div>
+                            <div class="indu-product-body">
+                                <h3>@item.Nombre</h3>
+                                <p class="indu-product-desc">@item.Descripcion</p>
+                                <div class="indu-product-price-row">
+                                    <span class="indu-product-price">$@item.Precio.ToString("N0")</span>
+                                    <span class="indu-product-stock">Stock: @item.Stock</span>
+                                </div>
+                                <div class="indu-product-actions">
+                                    <a href="@Url.Action("Details", "Producto", new { id = item.ProductoId })" class="btn btn-outline-dark">Ver producto</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- BENEFICIOS -->
+<section class="indu-benefits">
+    <div class="container">
+        <div class="indu-section-head">
+            <div>
+                <h2>Por qué elegir INDUWBD</h2>
+                <p>Experiencia comercial real, pensada para tu operación.</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="indu-benefit" style="animation-delay:.03s">
+                    <div class="indu-benefit-icon">✔️</div>
+                    <div>
+                        <h4>Calidad certificada</h4>
+                        <p>Equipos probados para uso comercial intensivo.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="indu-benefit" style="animation-delay:.08s">
+                    <div class="indu-benefit-icon">🛠️</div>
+                    <div>
+                        <h4>Soporte técnico real</h4>
+                        <p>Un equipo listo para resolver cualquier ticket.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="indu-benefit" style="animation-delay:.13s">
+                    <div class="indu-benefit-icon">🚚</div>
+                    <div>
+                        <h4>Despacho ágil</h4>
+                        <p>Seguimiento claro de cada pedido, de principio a fin.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="indu-benefit" style="animation-delay:.18s">
+                    <div class="indu-benefit-icon">🤝</div>
+                    <div>
+                        <h4>Confianza comercial</h4>
+                        <p>Cuentas y pedidos pensados para negocios reales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="container">
+    <div class="indu-cta-band">
+        <h2>¿Listo para equipar tu cocina?</h2>
+        <p>Crea tu cuenta y accede al catálogo completo en minutos.</p>
+        <a href="@Url.Action("Registro", "Usuario")" class="btn btn-primary btn-lg">Crear cuenta gratis</a>
+    </div>
+</div>

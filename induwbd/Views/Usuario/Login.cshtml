@@ -1,33 +1,57 @@
 ﻿@{
     ViewBag.Title = "Iniciar sesión";
+    Layout = null;
 }
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión - INDUWBD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/Site.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="indu-auth-shell">
+        <div class="indu-auth-side">
+            <span class="indu-auth-badge">INDUWBD</span>
+            <h2>Equipos de cocina industrial para negocios reales.</h2>
+            <p>Gestiona tus pedidos, tickets de soporte y catálogo desde una sola cuenta.</p>
+        </div>
+        <div class="indu-auth-form-side">
+            <div class="indu-auth-card">
+                <h2>Bienvenido de nuevo</h2>
+                <p class="indu-auth-sub">Inicia sesión para continuar en INDUWBD</p>
 
-<div class="indu-auth-wrapper">
-    <div class="indu-auth-card">
-        <h2>Bienvenido de nuevo</h2>
-        <p class="indu-auth-sub">Inicia sesión para continuar en INDUKITCHEN</p>
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 
-        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
 
-        @using (Html.BeginForm())
-        {
-            @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Correo electrónico</label>
+                        <input type="text" id="email" name="email" class="form-control" required />
+                    </div>
 
-            <div class="mb-3">
-                <label for="email" class="form-label">Correo electrónico</label>
-                <input type="text" id="email" name="email" class="form-control" required />
+                    <div class="mb-4">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <input type="password" id="password" name="password" class="form-control" required />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 btn-lg">Iniciar sesión</button>
+                }
+
+                <p class="text-center mt-4 mb-0">
+                    <small>¿No tienes cuenta? @Html.ActionLink("Regístrate aquí", "Registro")</small>
+                </p>
+                <p class="text-center mt-2 mb-0">
+                    <small>@Html.ActionLink("← Volver al inicio", "Index", "Home")</small>
+                </p>
             </div>
-
-            <div class="mb-4">
-                <label for="password" class="form-label">Contraseña</label>
-                <input type="password" id="password" name="password" class="form-control" required />
-            </div>
-
-            <button type="submit" class="btn btn-primary w-100">Iniciar sesión</button>
-        }
-
-        <p class="text-center mt-3 mb-0">
-            <small>¿No tienes cuenta? @Html.ActionLink("Regístrate aquí", "Registro")</small>
-        </p>
+        </div>
     </div>
-</div>
+</body>
+</html>

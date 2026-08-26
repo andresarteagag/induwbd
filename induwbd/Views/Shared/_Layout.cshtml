@@ -4,37 +4,87 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title - INDUKITCHEN</title>
+    <title>@ViewBag.Title - INDUWBD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
 </head>
 <body>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark indu-navbar">
-        <div class="container">
-            @Html.ActionLink("INDUKITCHEN", "Index", "Home", new { area = "" }, new { @class = "navbar-brand indu-brand" })
-            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Alternar navegación" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li>@Html.ActionLink("Iniciar sesión", "Login", "Usuario", new { area = "" }, new { @class = "nav-link indu-nav-link" })</li>
-                    <li>@Html.ActionLink("Crear Cuenta", "Registro", "Usuario", new { area = "" }, new { @class = "nav-link indu-nav-link" })</li>
-                    <li>@Html.ActionLink("Perfil", "Perfil", "Usuario", new { area = "" }, new { @class = "nav-link indu-nav-link" })</li>
-                    <li>@Html.ActionLink("Productos", "Index", "Producto", new { area = "" }, new { @class = "nav-link indu-nav-link" })</li>
-                    <li>@Html.ActionLink("Soporte Técnico", "Index", "SoporteTecnico", new { area = "" }, new { @class = "nav-link indu-nav-link" })</li>
-                    <li>@Html.ActionLink("Pedidos", "Index", "Pedido", new { area = "" }, new { @class = "nav-link indu-nav-link" })</li>
-                </ul>
+    <header class="indu-header">
+        <nav class="navbar navbar-expand-lg" style="padding: 14px 0;">
+            <div class="container">
+                <a href="@Url.Action("Index", "Home")" class="navbar-brand">
+                    <span class="indu-logo-mark">IW</span>
+                    INDUWBD
+                </a>
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Alternar navegación" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse d-lg-inline-flex justify-content-between">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li>@Html.ActionLink("Inicio", "Index", "Home", new { area = "" }, new { @class = "nav-link indu-nav-link" })</li>
+                        <li>@Html.ActionLink("Productos", "Index", "Producto", new { area = "" }, new { @class = "nav-link indu-nav-link" })</li>
+                        <li>@Html.ActionLink("Pedidos", "Index", "Pedido", new { area = "" }, new { @class = "nav-link indu-nav-link" })</li>
+                        <li>@Html.ActionLink("Soporte", "Index", "SoporteTecnico", new { area = "" }, new { @class = "nav-link indu-nav-link" })</li>
+                        <li>@Html.ActionLink("Perfil", "Perfil", "Usuario", new { area = "" }, new { @class = "nav-link indu-nav-link" })</li>
+                        <li>@Html.ActionLink("Iniciar sesión", "Login", "Usuario", new { area = "" }, new { @class = "nav-link indu-nav-cta" })</li>
+                    </ul>
+                </div>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </header>
+
     <div class="container body-content">
         @RenderBody()
-        <hr />
-        <footer>
-            <p>&copy; @DateTime.Now.Year - Indukitchen a sus servicios :)</p>
-        </footer>
     </div>
+
+    <footer class="indu-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="indu-footer-brand">
+                        <span class="indu-logo-mark">IW</span>
+                        INDUWBD
+                    </div>
+                    <p class="indu-footer-desc">
+                        Equipos de cocina industrial para restaurantes, hoteles y
+                        negocios de alimentos. Calidad y soporte técnico real
+                        para tu operación.
+                    </p>
+                    <div class="indu-footer-social">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Instagram">◎</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Navegación</h5>
+                    <a href="@Url.Action("Index", "Home")">Inicio</a>
+                    <a href="@Url.Action("Index", "Producto")">Productos</a>
+                    <a href="@Url.Action("Index", "Pedido")">Pedidos</a>
+                    <a href="@Url.Action("Index", "SoporteTecnico")">Soporte técnico</a>
+                </div>
+                <div class="col-lg-3 col-md-6 col-6">
+                    <h5>Cuenta</h5>
+                    <a href="@Url.Action("Login", "Usuario")">Iniciar sesión</a>
+                    <a href="@Url.Action("Registro", "Usuario")">Crear cuenta</a>
+                    <a href="@Url.Action("Perfil", "Usuario")">Mi perfil</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5>Contacto</h5>
+                    <a href="mailto:contacto@indukitchen.com">contacto@indukitchen.com</a>
+                    <a href="tel:+573000000000">+57 300 000 0000</a>
+                    <a href="#">Medellín, Colombia</a>
+                </div>
+            </div>
+            <div class="indu-footer-bottom">
+                &copy; @DateTime.Now.Year INDUWBD. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
 
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")

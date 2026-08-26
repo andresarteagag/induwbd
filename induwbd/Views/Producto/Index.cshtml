@@ -7,33 +7,53 @@
 <div class="indu-page-header">
     <h2>Catálogo de productos</h2>
     <p>Equipos de cocina industrial listos para tu negocio.</p>
+</div>
+
+<div class="indu-toolbar">
+    <div class="indu-search">
+        <input type="text" id="indu-search-input" placeholder="Buscar productos..." autocomplete="off" />
+    </div>
+    <select id="indu-sort-select">
+        <option value="default">Ordenar por</option>
+        <option value="price-asc">Precio: menor a mayor</option>
+        <option value="price-desc">Precio: mayor a menor</option>
+        <option value="name-asc">Nombre: A-Z</option>
+    </select>
     <a href="@Url.Action("Create")" class="btn btn-primary">+ Nuevo producto</a>
 </div>
 
 @if (Model.Any())
 {
-    <div class="row g-4">
+    <div class="row g-4" id="indu-product-grid">
         @{ int i = 0; }
         @foreach (var item in Model)
         {
             i++;
-            <div class="col-6 col-md-4 col-lg-3">
-                <div class="indu-product-card" style="animation-delay:@((i * 0.05).ToString(System.Globalization.CultureInfo.InvariantCulture))s">
+            <div class="col-6 col-md-4 col-lg-3 indu-product-col"
+                 data-name="@item.Nombre.ToLower()"
+                 data-price="@item.Precio.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+                <div class="indu-product-card" style="animation-delay:@((i * 0.04).ToString(System.Globalization.CultureInfo.InvariantCulture))s">
                     <div class="indu-product-thumb">🍳</div>
                     <div class="indu-product-body">
                         <h3>@item.Nombre</h3>
-                        <p class="text-muted small mb-2">@item.Descripcion</p>
-                        <div class="indu-product-price">$@item.Precio.ToString("N0")</div>
-                        <div class="indu-product-stock">Stock: @item.Stock</div>
+                        <p class="indu-product-desc">@item.Descripcion</p>
+                        <div class="indu-product-price-row">
+                            <span class="indu-product-price">$@item.Precio.ToString("N0")</span>
+                            <span class="indu-product-stock">Stock: @item.Stock</span>
+                        </div>
                         <div class="indu-product-actions">
-                            <a href="@Url.Action("Details", new { id = item.ProductoId })" class="btn btn-sm btn-outline-dark">Ver</a>
-                            <a href="@Url.Action("Edit", new { id = item.ProductoId })" class="btn btn-sm btn-outline-secondary">Editar</a>
-                            <a href="@Url.Action("Delete", new { id = item.ProductoId })" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                            <a href="@Url.Action("Details", new { id = item.ProductoId })" class="btn btn-outline-dark">Ver</a>
+                            <a href="@Url.Action("Edit", new { id = item.ProductoId })" class="btn btn-outline-secondary">Editar</a>
+                            <a href="@Url.Action("Delete", new { id = item.ProductoId })" class="btn btn-outline-danger">Eliminar</a>
                         </div>
                     </div>
                 </div>
             </div>
         }
+    </div>
+    <div id="indu-no-results" class="indu-empty" style="display:none;">
+        <span class="indu-empty-icon">🔍</span>
+        <p>No encontramos productos que coincidan con tu búsqueda.</p>
     </div>
 }
 else
@@ -43,4 +63,63 @@ else
         <p>Todavía no hay productos en el catálogo.</p>
         <a href="@Url.Action("Create")" class="btn btn-primary">Agregar el primero</a>
     </div>
+}
+
+@section scripts {
+    <script>
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var initialQuery = params.get('q') || '';
+
+            var searchInput = document.getElementById('indu-search-input');
+            var sortSelect = document.getElementById('indu-sort-select');
+            var grid = document.getElementById('indu-product-grid');
+            var noResults = document.getElementById('indu-no-results');
+
+            if (!searchInput || !grid) { return; }
+            if (initialQuery) { searchInput.value = initialQuery; }
+
+            function applyFilter() {
+                var term = searchInput.value.trim().toLowerCase();
+                var cols = Array.prototype.slice.call(grid.querySelectorAll('.indu-product-col'));
+                var visibleCount = 0;
+
+                cols.forEach(function (col) {
+                    var matches = !term || col.getAttribute('data-name').indexOf(term) !== -1;
+                    col.style.display = matches ? '' : 'none';
+                    if (matches) { visibleCount++; }
+                });
+
+                if (noResults) {
+                    noResults.style.display = visibleCount === 0 ? '' : 'none';
+                }
+            }
+
+            function applySort() {
+                var mode = sortSelect.value;
+                if (mode === 'default') { return; }
+
+                var cols = Array.prototype.slice.call(grid.querySelectorAll('.indu-product-col'));
+                cols.sort(function (a, b) {
+                    if (mode === 'price-asc') {
+                        return parseFloat(a.getAttribute('data-price')) - parseFloat(b.getAttribute('data-price'));
+                    }
+                    if (mode === 'price-desc') {
+                        return parseFloat(b.getAttribute('data-price')) - parseFloat(a.getAttribute('data-price'));
+                    }
+                    if (mode === 'name-asc') {
+                        return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
+                    }
+                    return 0;
+                });
+
+                cols.forEach(function (col) { grid.appendChild(col); });
+            }
+
+            searchInput.addEventListener('input', applyFilter);
+            if (sortSelect) { sortSelect.addEventListener('change', applySort); }
+
+            if (initialQuery) { applyFilter(); }
+        })();
+    </script>
 }
